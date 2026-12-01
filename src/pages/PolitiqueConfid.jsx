@@ -4,7 +4,7 @@ function PolitiqueConfid() {
       <div className="page-header">
         <h1>Politique de confidentialité</h1>
         <br />
-        <p><strong>Dernière mise à jour : 09/08/2026</strong></p>
+        <p><strong>Dernière mise à jour : 01/12/2026</strong></p>
         <br />
         <p>
           La présente politique de confidentialité a pour objectif d’informer les utilisateurs du site Hexa Décodeur
@@ -54,7 +54,9 @@ function PolitiqueConfid() {
             <li>comprendre et évaluer votre projet ;</li>
             <li>répondre à vos questions ;</li>
             <li>préparer, lorsque cela est pertinent, une proposition commerciale ou un devis ;</li>
-            <li>assurer le suivi des échanges précontractuels.</li>
+            <li>assurer le suivi des échanges précontractuels ;</li>
+            <li>protéger le formulaire contre les abus, le spam et les soumissions automatisées
+              (vérification anti-robot, limitation de débit et déduplication technique).</li>
           </ul>
           Les informations collectées via le formulaire ne sont pas vendues à des tiers.
         </p>
@@ -96,6 +98,16 @@ function PolitiqueConfid() {
               électronique les informations saisies dans le formulaire
               de contact au responsable du traitement.
             </li>
+            <li>
+              <strong>Cloudflare Turnstile</strong> : Vérification anti-robot
+              lors de l’envoi du formulaire de contact, afin de limiter les soumissions automatisées.
+            </li>
+            <li>
+              <strong>Upstash</strong> : Stockage technique temporaire utilisé pour
+              la limitation du débit et la déduplication des soumissions.
+              Les identifiants conservés sont pseudonymisés (empreintes HMAC) et ne constituent
+              pas un archivage du contenu des messages.
+            </li>
           </ul>
         </p>
         <p>
@@ -107,7 +119,8 @@ function PolitiqueConfid() {
         <h2>Transfert de données hors de l'Union européenne</h2>
         <br />
         <p>
-          Certains prestataires techniques utilisés par le site, notamment Vercel Inc. et Resend, sont établis aux États-Unis
+          Certains prestataires techniques utilisés par le site, notamment Vercel Inc., Resend,
+          Cloudflare et Upstash, sont établis hors de l’Union européenne
           ou peuvent y traiter des données.
         </p>
         <p>

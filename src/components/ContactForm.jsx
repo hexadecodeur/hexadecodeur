@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useRef, useState } from "react"
 import {
   BUDGETS,
   CONTACT_FORM_LIMITS,
@@ -7,6 +7,9 @@ import {
   SITUATIONS,
   TIMELINES,
 } from "../data/contactForm"
+import TurnstileWidget from "./TurnstileWidget"
+
+const TURNSTILE_SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY || ""
 
 const INITIAL_FORM = {
   name: "",
@@ -77,9 +80,16 @@ function ContactForm() {
   const [form, setForm] = useState(INITIAL_FORM)
   const [status, setStatus] = useState("idle")
   const [errorMessage, setErrorMessage] = useState("")
+  const [turnstileToken, setTurnstileToken] = useState("")
+  const turnstileRef = useRef(null)
 
   const updateField = (field, value) => {
     setForm((current) => ({ ...current, [field]: value }))
+  }
+
+  const resetTurnstile = () => {
+    setTurnstileToken("")
+    turnstileRef.current?.reset()
   }
 
   const selectProjectType = (id) => {
@@ -132,6 +142,14 @@ function ContactForm() {
     e.preventDefault()
     if (status === "loading") return
 
+    if (!turnstileToken) {
+      setStatus("error")
+      setErrorMessage(
+        "Complète la vérification anti-robot avant d’envoyer le message."
+      )
+      return
+    }
+
     setStatus("loading")
     setErrorMessage("")
 
@@ -154,16 +172,19 @@ function ContactForm() {
           budget: form.budget,
           timeline: form.timeline,
           website: form.website,
+          turnstileToken,
         }),
       })
 
       const data = await response.json().catch(() => ({}))
 
       if (!response.ok) {
+        resetTurnstile()
         throw new Error(data.error || "Impossible d’envoyer le message.")
       }
 
       setForm(INITIAL_FORM)
+      resetTurnstile()
       setStatus("success")
     } catch (error) {
       setStatus("error")
@@ -179,6 +200,7 @@ function ContactForm() {
   const typeQuestions = PROJECT_TYPE_QUESTIONS[form.projectType] ?? []
   const showTypeQuestions = typeQuestions.length > 0
   const isLoading = status === "loading"
+  const canSubmit = Boolean(turnstileToken) && !isLoading
 
   return (
     <form className="contact-form" onSubmit={handleSubmit} noValidate>
@@ -407,6 +429,22 @@ function ContactForm() {
         </p>
       </fieldset>
 
+      <div className="contact-turnstile-wrap">
+        <TurnstileWidget
+          ref={turnstileRef}
+          siteKey={TURNSTILE_SITE_KEY}
+          onToken={setTurnstileToken}
+          onExpire={() => setTurnstileToken("")}
+          onError={() => {
+            setTurnstileToken("")
+            setStatus("error")
+            setErrorMessage(
+              "La vérification anti-robot a échoué. Réessaie dans un instant."
+            )
+          }}
+        />
+      </div>
+
       {status === "success" && (
         <p className="contact-form-feedback contact-form-feedback--success" role="status">
           Message envoyé. Je reviens vers vous rapidement.
@@ -422,7 +460,7 @@ function ContactForm() {
         <button
           type="submit"
           className="btn-primary contact-submit"
-          disabled={isLoading}
+          disabled={!canSubmit}
         >
           {isLoading ? "Envoi en cours…" : "Initialiser le projet"}
         </button>

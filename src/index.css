@@ -1196,6 +1196,30 @@ section[id] {
   pointer-events: none;
 }
 
+.contact-turnstile-wrap {
+  display: flex;
+  justify-content: center;
+  margin: 0.25rem 0 1.1rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid rgba(0, 246, 255, 0.18);
+  background:
+    linear-gradient(135deg, rgba(0, 246, 255, 0.04), transparent 55%),
+    rgba(6, 10, 18, 0.55);
+}
+
+.contact-turnstile {
+  min-height: 65px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.contact-turnstile-missing {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #ff8aa8;
+}
+
 .contact-form-feedback {
   margin: 0 0 1rem;
   padding: 0.75rem 1rem;

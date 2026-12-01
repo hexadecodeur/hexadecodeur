@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react"
+import { useRef, useState } from "react"
 
 const SWIPE_THRESHOLD = 40
 
@@ -11,18 +11,23 @@ function Carousel({
   const [index, setIndex] = useState(0)
   const touchStart = useRef(null)
   const total = items.length
+  const activeIndex = total === 0 ? 0 : Math.min(index, total - 1)
   const prevLabel = labels.prev ?? "Élément précédent"
   const nextLabel = labels.next ?? "Élément suivant"
   const pageLabel = labels.page ?? ((i) => `Élément ${i + 1}`)
 
-  useEffect(() => {
-    setIndex((current) => (total === 0 ? 0 : Math.min(current, total - 1)))
-  }, [total])
-
   if (total === 0) return null
 
-  const goPrev = () => setIndex((i) => (i === 0 ? total - 1 : i - 1))
-  const goNext = () => setIndex((i) => (i === total - 1 ? 0 : i + 1))
+  const goPrev = () =>
+    setIndex((i) => {
+      const current = Math.min(i, total - 1)
+      return current === 0 ? total - 1 : current - 1
+    })
+  const goNext = () =>
+    setIndex((i) => {
+      const current = Math.min(i, total - 1)
+      return current === total - 1 ? 0 : current + 1
+    })
 
   const onTouchStart = (e) => {
     const touch = e.touches[0]
@@ -54,8 +59,8 @@ function Carousel({
           <div
             key={i}
             className="carousel-slide"
-            data-active={i === index}
-            aria-hidden={i !== index}
+            data-active={i === activeIndex}
+            aria-hidden={i !== activeIndex}
           >
             {renderItem(item, i)}
           </div>
@@ -87,7 +92,7 @@ function Carousel({
                 type="button"
                 className="carousel-dot"
                 aria-label={pageLabel(i)}
-                aria-current={i === index}
+                aria-current={i === activeIndex}
                 onClick={() => setIndex(i)}
               />
             ))}
