@@ -114,7 +114,8 @@ Les quotas « succès » comptent les **autorisations d’envoi**, pas la déliv
 
 1. Crée une base Redis (région proche de ta Function Vercel).
 2. Copie `UPSTASH_REDIS_REST_URL` et `UPSTASH_REDIS_REST_TOKEN`.
-3. En cas d’indisponibilité Redis, le formulaire répond `503` et **n’envoie pas** d’email.
+3. Dans le dashboard Vercel, colle l’URL **sans guillemets** (ex. `https://….upstash.io`). Des guillemets autour de la valeur provoquent un `UrlError` et un 500.
+4. En cas d’indisponibilité Redis, le formulaire répond `503` et **n’envoie pas** d’email.
 
 ### Configuration Vercel
 
